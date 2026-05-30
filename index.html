@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Digital — Premium Web Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6D1F32;
+    --burgundy-deep: #4A1220;
+    --burgundy-light: #8B2E44;
+    --graphite: #1C1C1C;
+    --graphite-mid: #2A2A2A;
+    --cream: #F6F1EA;
+    --cream-dark: #EDE5DB;
+    --gold: #D4AF37;
+    --gold-light: #E8C84A;
+    --blush: #E8D6D8;
+    --gray-light: #EAEAEA;
+    --white: #FFFFFF;
+    --glass-bg: rgba(246,241,234,0.06);
+    --glass-border: rgba(212,175,55,0.18);
+    --shadow-xl: 0 32px 80px rgba(28,28,28,0.55);
+    --shadow-md: 0 12px 40px rgba(28,28,28,0.35);
+    --shadow-sm: 0 4px 20px rgba(28,28,28,0.2);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--graphite);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+
+  /* Scroll Progress */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--burgundy), var(--gold));
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 36px; left: 0; right: 0;
+    z-index: 900;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(28,28,28,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(212,175,55,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(246,241,234,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--burgundy);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    border: 1px solid rgba(212,175,55,0.3);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s !important;
+  }
+  .nav-cta:hover {
+    background: var(--burgundy-light) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(109,31,50,0.5) !important;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--cream); display: block; transition: all 0.3s; }
+
+  /* Hero */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(109,31,50,0.45) 0%, transparent 65%),
+                radial-gradient(ellipse at 75% 25%, rgba(212,175,55,0.08) 0%, transparent 55%),
+                linear-gradient(160deg, #1C1C1C 0%, #111111 100%);
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-slides {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 5%;
+    max-width: 900px;
+    width: 100%;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    pointer-events: none;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+  }
+  .hero-slides-wrapper {
+    position: relative;
+    height: 400px;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(246,241,234,0.55);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 2.5rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+    color: var(--cream);
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border: 1px solid rgba(212,175,55,0.25);
+    transition: all 0.3s;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(109,31,50,0.55); }
+  .btn-primary:hover::after { opacity: 1; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    padding: 0.9rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border: 1px solid rgba(246,241,234,0.2);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-dots {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 10px;
+  }
+  .hero-dot {
+    width: 6px; height: 6px;
+    border-radius: 100px;
+    background: rgba(246,241,234,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .hero-dot.active { width: 28px; background: var(--gold); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 5%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(246,241,234,0.35);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.4; }
+  }
+
+  /* Section Base */
+  section {
+    padding: 110px 5%;
+    position: relative;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* About / Notion Blocks */
+  .about-section {
+    background: var(--graphite-mid);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-left {}
+  .about-desc {
+    font-size: 1.05rem;
+    color: rgba(246,241,234,0.6);
+    line-height: 1.8;
+    margin: 1.8rem 0 2.5rem;
+  }
+  .notion-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .notion-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--glass-bg);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-left: 3px solid var(--burgundy);
+    padding: 1rem 1.4rem;
+    border-radius: var(--radius-md);
+    transition: all 0.3s;
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  .notion-block.visible { transform: translateX(0); opacity: 1; }
+  .notion-block:hover {
+    border-color: rgba(212,175,55,0.25);
+    border-left-color: var(--gold);
+    background: rgba(212,175,55,0.05);
+    transform: translateX(4px);
+  }
+  .notion-block-icon {
+    width: 36px; height: 36px;
+    background: rgba(109,31,50,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .notion-block-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(246,241,234,0.85);
+  }
+  .about-right {
+    position: relative;
+  }
+  .about-visual {
+    background: linear-gradient(135deg, rgba(109,31,50,0.15), rgba(28,28,28,0.8));
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+  .visual-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .visual-stat {
+    background: rgba(28,28,28,0.7);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .visual-stat:hover { border-color: var(--gold); }
+  .visual-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .visual-stat-label {
+    font-size: 0.72rem;
+    color: rgba(246,241,234,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Stats Strip */
+  .stats-section {
+    padding: 60px 5%;
+    background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 50%, var(--burgundy-deep) 100%);
+    overflow: hidden;
+  }
+  .stats-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .stat-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+  }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(246,241,234,0.12);
+  }
+  .stat-card:last-child::after { display: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-num span { color: var(--gold-light); }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(246,241,234,0.65);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Services */
+  .services-section {
+    background: var(--graphite);
+  }
+  .services-header {
+    max-width: 1200px;
+    margin: 0 auto 3.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .services-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .service-card {
+    background: rgba(246,241,234,0.03);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: var(--radius-xl);
+    padding: 2rem 1.6rem 1.8rem;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .service-card.visible { opacity: 1; transform: translateY(0); }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(109,31,50,0.12), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    border-radius: inherit;
+  }
+  .service-card:hover { 
+    border-color: rgba(212,175,55,0.35);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 8px 24px rgba(109,31,50,0.4);
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    color: rgba(246,241,234,0.45);
+    line-height: 1.6;
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 1.5rem; right: 1.5rem;
+    width: 32px; height: 32px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+  /* Portfolio */
+  .portfolio-section {
+    background: var(--graphite-mid);
+    overflow: hidden;
+  }
+  .portfolio-header {
+    max-width: 1200px;
+    margin: 0 auto 3.5rem;
+  }
+  .portfolio-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .portfolio-card {
+    background: rgba(28,28,28,0.8);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  .portfolio-card.visible { opacity: 1; transform: translateY(0); }
+  .portfolio-card:hover {
+    border-color: rgba(212,175,55,0.3);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    transform: translateY(-8px);
+  }
+  .portfolio-preview {
+    position: relative;
+    overflow: hidden;
+    height: 260px;
+    background: #111;
+  }
+  .portfolio-preview iframe {
+    width: 200%;
+    height: 200%;
+    transform: scale(0.5);
+    transform-origin: top left;
+    border: none;
+    pointer-events: none;
+    border-radius: 0;
+  }
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(28,28,28,0.9) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-live-btn {
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(212,175,55,0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+  }
+  .portfolio-live-btn:hover { background: var(--burgundy-light); }
+  .portfolio-info {
+    padding: 1.6rem;
+  }
+  .portfolio-cat {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .portfolio-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .portfolio-desc {
+    font-size: 0.82rem;
+    color: rgba(246,241,234,0.5);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .portfolio-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.65rem;
+    color: rgba(246,241,234,0.35);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .portfolio-tag::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--burgundy);
+    border-radius: 50%;
+  }
+
+  /* Pricing */
+  .pricing-section {
+    background: var(--graphite);
+  }
+  .pricing-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .pricing-header .section-label { justify-content: center; }
+  .pricing-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .price-card {
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: var(--radius-xl);
+    padding: 2.2rem 1.8rem;
+    position: relative;
+    transition: all 0.4s;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .price-card.visible { opacity: 1; transform: translateY(0); }
+  .price-card.featured {
+    background: linear-gradient(135deg, rgba(109,31,50,0.25), rgba(109,31,50,0.1));
+    border-color: var(--gold);
+    transform: translateY(-8px);
+  }
+  .price-card.featured.visible { transform: translateY(-8px); }
+  .price-card:not(.featured) { background: rgba(246,241,234,0.02); }
+  .price-badge {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--graphite);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .price-tier {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(246,241,234,0.45);
+    margin-bottom: 0.6rem;
+  }
+  .price-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+  }
+  .price-amount {
+    margin-bottom: 1.5rem;
+  }
+  .price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .price-num sup {
+    font-size: 1.2rem;
+    color: var(--gold);
+    vertical-align: top;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+  .price-period {
+    font-size: 0.75rem;
+    color: rgba(246,241,234,0.35);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+  .price-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .price-features li {
+    font-size: 0.82rem;
+    color: rgba(246,241,234,0.6);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .price-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .btn-price {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s;
+  }
+  .btn-price-primary {
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+    color: var(--cream);
+    border: 1px solid rgba(212,175,55,0.25);
+  }
+  .btn-price-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(109,31,50,0.5); }
+  .btn-price-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(246,241,234,0.18);
+  }
+  .btn-price-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Testimonials */
+  .testimonials-section {
+    background: var(--graphite-mid);
+    overflow: hidden;
+  }
+  .testimonials-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+  .testimonials-header .section-label { justify-content: center; }
+  .testimonials-track {
+    display: flex;
+    gap: 20px;
+    animation: slide 30s linear infinite;
+    width: max-content;
+  }
+  .testimonials-track:hover { animation-play-state: paused; }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .testimonials-wrapper {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+  .testimonial-card {
+    background: rgba(246,241,234,0.03);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: var(--radius-xl);
+    padding: 2rem 1.8rem;
+    width: 340px;
+    flex-shrink: 0;
+    transition: border-color 0.3s;
+  }
+  .testimonial-card:hover { border-color: rgba(212,175,55,0.25); }
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: rgba(246,241,234,0.7);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+  .testimonial-role {
+    font-size: 0.72rem;
+    color: rgba(246,241,234,0.4);
+  }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--graphite);
+  }
+  .faq-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+  .faq-header .section-label { justify-content: center; }
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: rgba(246,241,234,0.03);
+    border: 1px solid rgba(212,175,55,0.1);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .faq-item.open { border-color: rgba(212,175,55,0.25); }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 1.6rem;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--cream);
+    user-select: none;
+    gap: 1rem;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-icon {
+    width: 28px; height: 28px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a-inner {
+    padding: 0 1.6rem 1.4rem;
+    font-size: 0.85rem;
+    color: rgba(246,241,234,0.55);
+    line-height: 1.75;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: 120px 5%;
+    background: var(--graphite-mid);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -60%; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(109,31,50,0.3), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .cta-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.2rem;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(246,241,234,0.55);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .cta-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-wa {
+    background: #25D366;
+    color: white;
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.3);
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(37,211,102,0.45); }
+  .btn-email {
+    background: transparent;
+    color: var(--cream);
+    padding: 1rem 2.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(246,241,234,0.2);
+    transition: all 0.3s;
+  }
+  .btn-email:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* Footer */
+  footer {
+    background: var(--graphite);
+    padding: 60px 5% 30px;
+    border-top: 1px solid rgba(212,175,55,0.1);
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+  .footer-brand .nav-logo {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(246,241,234,0.45);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+  .footer-social a {
+    width: 36px; height: 36px;
+    background: rgba(246,241,234,0.05);
+    border: 1px solid rgba(212,175,55,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.85rem;
+    color: rgba(246,241,234,0.5);
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col ul a {
+    font-size: 0.85rem;
+    color: rgba(246,241,234,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 30px;
+    border-top: 1px solid rgba(246,241,234,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(246,241,234,0.3);
+  }
+  .footer-rating {
+    font-size: 0.75rem;
+    color: rgba(246,241,234,0.3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-rating span { color: var(--gold); }
+
+  /* Floating WhatsApp */
+  .floating-wa {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .floating-wa-btn {
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.45);
+    transition: all 0.3s;
+    position: relative;
+  }
+  .floating-wa-btn::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.3);
+    animation: pulse-ring 2.5s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .floating-wa-btn svg { width: 28px; height: 28px; fill: white; }
+  .floating-wa-btn:hover { transform: scale(1.1); }
+  .floating-wa-label {
+    background: rgba(28,28,28,0.95);
+    border: 1px solid rgba(212,175,55,0.2);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  .floating-wa:hover .floating-wa-label { opacity: 1; transform: translateX(0); }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-left.visible { opacity: 1; transform: translateX(0); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex;
+      position: fixed;
+      inset: 108px 0 0;
+      background: rgba(28,28,28,0.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 899;
+    }
+    .nav-links.open a { font-size: 1.1rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+    .price-card.featured { transform: none; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-card::after { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-scroll { display: none; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- CONTACT BAR -->
+<div id="contact-bar" style="background: rgba(109,31,50,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,175,55,0.2); padding: 0.45rem 5%; display: flex; justify-content: flex-end; align-items: center; gap: 2rem; position: fixed; top: 0; left: 0; right: 0; z-index: 950; transition: transform 0.3s;">
+  <a href="https://wa.me/qr/YT2J2NDEFN6OF1" target="_blank" style="display: flex; align-items: center; gap: 7px; color: rgba(246,241,234,0.9); text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; transition: color 0.2s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(246,241,234,0.9)'">
+    <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#25D366;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    +54 11 3285-2755
+  </a>
+  <span style="width:1px;height:14px;background:rgba(246,241,234,0.15);display:inline-block"></span>
+  <a href="mailto:updateigital27@gmail.com" style="display: flex; align-items: center; gap: 7px; color: rgba(246,241,234,0.9); text-decoration: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; transition: color 0.2s;" onmouseover="this.style.color='#D4AF37'" onmouseout="this.style.color='rgba(246,241,234,0.9)'">
+    <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:rgba(212,175,55,0.8);flex-shrink:0"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    updateigital27@gmail.com
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Update<span>.</span>Digital</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="nav-cta" target="_blank">Start Project →</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+
+  <div class="hero-slides">
+    <div class="hero-slides-wrapper">
+
+      <div class="hero-slide active" id="slide-0">
+        <span class="hero-tag">Premium Web Agency</span>
+        <h1 class="hero-headline">Your Website, Delivered<br>in Under <em>3 Days</em></h1>
+        <p class="hero-sub">High-converting websites for businesses that demand results. Fast delivery. Premium design. Real growth.</p>
+        <div class="hero-btns">
+          <a href="#portfolio" class="btn-primary">View Portfolio</a>
+          <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-ghost" target="_blank">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="hero-slide" id="slide-1">
+        <span class="hero-tag">Conversion-Focused Design</span>
+        <h1 class="hero-headline">Websites That Turn<br>Visitors Into <em>Clients</em></h1>
+        <p class="hero-sub">Every pixel designed with one goal: getting your visitors to take action. No guesswork — just proven UX systems.</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-primary" target="_blank">Start Your Project</a>
+          <a href="#services" class="btn-ghost">Our Services</a>
+        </div>
+      </div>
+
+      <div class="hero-slide" id="slide-2">
+        <span class="hero-tag">Digital Growth Systems</span>
+        <h1 class="hero-headline">Turn Your Business Into a<br><em>Digital System</em> That Sells</h1>
+        <p class="hero-sub">Beyond websites — we build complete digital ecosystems. Monthly optimization. Ongoing growth. Measurable results.</p>
+        <div class="hero-btns">
+          <a href="#pricing" class="btn-primary">Get a Quote</a>
+          <a href="#about" class="btn-ghost">How We Work</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <span class="section-label fade-up">Our Philosophy</span>
+      <h2 class="section-title fade-up">We don't just build<br><em>websites.</em></h2>
+      <p class="about-desc fade-up">We build digital growth systems. Every project is engineered to convert visitors into paying clients — fast, elegant, and purpose-built for your industry.</p>
+      <div class="notion-blocks">
+        <div class="notion-block" data-delay="0"><div class="notion-block-icon">⚡</div><span class="notion-block-text">Fast delivery — under 3 days for landing pages</span></div>
+        <div class="notion-block" data-delay="80"><div class="notion-block-icon">🎯</div><span class="notion-block-text">Conversion-focused design from the ground up</span></div>
+        <div class="notion-block" data-delay="160"><div class="notion-block-icon">📱</div><span class="notion-block-text">Mobile-first architecture — built for all screens</span></div>
+        <div class="notion-block" data-delay="240"><div class="notion-block-icon">🔍</div><span class="notion-block-text">SEO optimized structure — rank from day one</span></div>
+        <div class="notion-block" data-delay="320"><div class="notion-block-icon">✨</div><span class="notion-block-text">Premium UX/UI systems — no templates</span></div>
+        <div class="notion-block" data-delay="400"><div class="notion-block-icon">🔄</div><span class="notion-block-text">Monthly optimization & support plans</span></div>
+      </div>
+    </div>
+    <div class="about-right fade-left">
+      <div class="about-visual">
+        <div style="padding: 1.6rem; background: rgba(109,31,50,0.15); border-radius: 14px; border: 1px solid rgba(109,31,50,0.3);">
+          <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--cream); font-style: italic; line-height: 1.6;">"The website they built increased our bookings by 3× in the first month."</div>
+          <div style="font-size: 0.72rem; color: var(--gold); margin-top: 0.8rem; font-weight: 600;">— Recent Client, Medical Clinic</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-section" id="stats">
+  <div class="stats-grid">
+    <div class="stat-card fade-up"><div class="stat-num"><span class="count-num" data-count="100">0</span><span>+</span></div><div class="stat-label">Websites Delivered</div></div>
+    <div class="stat-card fade-up"><div class="stat-num"><span class="count-num" data-count="3">0</span><span> Days</span></div><div class="stat-label">Average Delivery Time</div></div>
+    <div class="stat-card fade-up"><div class="stat-num"><span class="count-num" data-count="98">0</span><span>%</span></div><div class="stat-label">Client Satisfaction Rate</div></div>
+    <div class="stat-card fade-up"><div class="stat-num">24<span>/7</span></div><div class="stat-label">Support Available</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section" id="portfolio">
+  <div class="portfolio-header">
+    <span class="section-label fade-up">Live Projects</span>
+    <h2 class="section-title fade-up">Work that <em>speaks</em><br>for itself</h2>
+  </div>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-preview">
+        <iframe src="https://curramai.github.io/AUREON/#hero" title="Aureon" loading="lazy" scrolling="no"></iframe>
+        <div class="portfolio-overlay">
+          <a href="https://curramai.github.io/AUREON/#hero" target="_blank" class="portfolio-live-btn">↗ View Live Site</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Fitness / Gym</div>
+        <div class="portfolio-name">Aureon</div>
+        <div class="portfolio-desc">Premium gym landing page with bold design, membership CTAs, and conversion-focused layout built to drive sign-ups.</div>
+        <div class="portfolio-tag">Built by Update Digital</div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-preview">
+        <iframe src="https://curramai.github.io/Noura-Protein/#hero" title="Noura Protein" loading="lazy" scrolling="no"></iframe>
+        <div class="portfolio-overlay">
+          <a href="https://curramai.github.io/Noura-Protein/#hero" target="_blank" class="portfolio-live-btn">↗ View Live Site</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Nutrition / Supplements</div>
+        <div class="portfolio-name">Noura Protein</div>
+        <div class="portfolio-desc">High-performance nutrition brand landing page with product showcase, trust elements, and strong purchase funnel.</div>
+        <div class="portfolio-tag">Built by Update Digital</div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-preview">
+        <iframe src="https://curramai.github.io/vitalis-centro-medico/" title="Vitalis Centro Medico" loading="lazy" scrolling="no"></iframe>
+        <div class="portfolio-overlay">
+          <a href="https://curramai.github.io/vitalis-centro-medico/" target="_blank" class="portfolio-live-btn">↗ View Live Site</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Medical / Healthcare</div>
+        <div class="portfolio-name">Vitalis Centro Médico</div>
+        <div class="portfolio-desc">Professional medical center website designed to build patient trust, streamline appointments, and elevate brand authority.</div>
+        <div class="portfolio-tag">Built by Update Digital</div>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-preview">
+        <iframe src="https://curramai.github.io/nailss/" title="Nailss" loading="lazy" scrolling="no"></iframe>
+        <div class="portfolio-overlay">
+          <a href="https://curramai.github.io/nailss/" target="_blank" class="portfolio-live-btn">↗ View Live Site</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-cat">Beauty / Nail Studio</div>
+        <div class="portfolio-name">Nailss Studio</div>
+        <div class="portfolio-desc">Elegant beauty studio website with portfolio gallery, booking CTA, and sophisticated visual identity.</div>
+        <div class="portfolio-tag">Built by Update Digital</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-label fade-up">What We Build</span>
+      <h2 class="section-title fade-up">Services built for<br><em>every industry</em></h2>
+    </div>
+    <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-ghost fade-up" target="_blank" style="align-self: flex-end;">Get a Custom Quote →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🚀</div><div class="service-name">Landing Pages</div><div class="service-desc">High-converting pages designed to capture leads and drive sales. Delivered in under 3 days.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">🏢</div><div class="service-name">Business Websites</div><div class="service-desc">Professional multi-page websites that establish authority and convert visitors into clients.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">🛒</div><div class="service-name">E-Commerce Systems</div><div class="service-desc">Full-featured online stores optimized for conversions, SEO, and seamless shopping experiences.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">💪</div><div class="service-name">Gym Websites</div><div class="service-desc">Fitness-focused websites with class scheduling, membership info, and lead capture systems.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">🏥</div><div class="service-name">Medical Websites</div><div class="service-desc">Professional, trust-building sites for clinics, doctors, and healthcare providers.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">💅</div><div class="service-name">Beauty & Salons</div><div class="service-desc">Elegant websites for beauty studios, salons, and spas with integrated booking flows.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">📅</div><div class="service-name">Booking Systems</div><div class="service-desc">Custom appointment and reservation systems fully integrated into your website.</div><div class="service-arrow">→</div></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><div class="service-name">Monthly Maintenance</div><div class="service-desc">Ongoing optimization, updates, speed improvements, and analytics to keep your site growing.</div><div class="service-arrow">→</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header fade-up">
+    <span class="section-label">Transparent Pricing</span>
+    <h2 class="section-title" style="margin: 0.6rem 0 1rem;">Invest in growth.<br><em>See real returns.</em></h2>
+    <p style="font-size: 0.9rem; color: rgba(246,241,234,0.45); line-height: 1.7;">No hidden fees. No surprises. Just premium work at clear prices.</p>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="price-card fade-up">
+      <div class="price-tier">One-time</div>
+      <div class="price-name">Landing Page</div>
+      <div class="price-amount">
+        <div class="price-num"><sup>$</sup>850</div>
+        <div class="price-period">Starting price · USD</div>
+      </div>
+      <ul class="price-features">
+        <li>Delivered in under 3 days</li>
+        <li>Conversion-optimized layout</li>
+        <li>Mobile-first responsive</li>
+        <li>SEO foundation setup</li>
+        <li>1 revision round</li>
+      </ul>
+      <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-price btn-price-ghost" target="_blank">Get Started</a>
+    </div>
+
+    <div class="price-card fade-up">
+      <div class="price-tier">One-time</div>
+      <div class="price-name">Business Website</div>
+      <div class="price-amount">
+        <div class="price-num" style="font-size: 1.8rem; padding: 0.6rem 0;">Custom</div>
+        <div class="price-period">Quote based on scope</div>
+      </div>
+      <ul class="price-features">
+        <li>Multi-page professional site</li>
+        <li>Custom design system</li>
+        <li>CMS integration</li>
+        <li>Contact & booking forms</li>
+        <li>Full SEO optimization</li>
+      </ul>
+      <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-price btn-price-ghost" target="_blank">Request Quote</a>
+    </div>
+
+    <div class="price-card fade-up">
+      <div class="price-tier">One-time</div>
+      <div class="price-name">E-Commerce</div>
+      <div class="price-amount">
+        <div class="price-num" style="font-size: 1.8rem; padding: 0.6rem 0;">Custom</div>
+        <div class="price-period">Quote based on scope</div>
+      </div>
+      <ul class="price-features">
+        <li>Full online store setup</li>
+        <li>Product catalog system</li>
+        <li>Payment integration</li>
+        <li>Checkout optimization</li>
+        <li>Analytics & conversion tracking</li>
+      </ul>
+      <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-price btn-price-ghost" target="_blank">Request Quote</a>
+    </div>
+
+    <div class="price-card featured fade-up">
+      <div class="price-badge">Monthly Plans</div>
+      <div class="price-tier" style="margin-top: 0.6rem;">Ongoing</div>
+      <div class="price-name">Optimization & Support</div>
+      <div class="price-amount">
+        <div style="display: flex; flex-direction: column; gap: 8px; margin: 0.6rem 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1rem; background: rgba(28,28,28,0.5); border-radius: 12px; border: 1px solid rgba(246,241,234,0.08);">
+            <span style="font-size: 0.82rem; color: rgba(246,241,234,0.6);">Essential</span>
+            <span style="font-family: 'Cormorant Garamond',serif; font-size: 1.3rem; color: var(--cream);">$150<span style="font-size: 0.7rem; color: rgba(246,241,234,0.4);">/mo</span></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1rem; background: rgba(212,175,55,0.1); border-radius: 12px; border: 1px solid rgba(212,175,55,0.3);">
+            <span style="font-size: 0.82rem; color: var(--gold);">Growth ★</span>
+            <span style="font-family: 'Cormorant Garamond',serif; font-size: 1.3rem; color: var(--cream);">$200<span style="font-size: 0.7rem; color: rgba(246,241,234,0.4);">/mo</span></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1rem; background: rgba(28,28,28,0.5); border-radius: 12px; border: 1px solid rgba(246,241,234,0.08);">
+            <span style="font-size: 0.82rem; color: rgba(246,241,234,0.6);">Premium</span>
+            <span style="font-family: 'Cormorant Garamond',serif; font-size: 1.3rem; color: var(--cream);">$280<span style="font-size: 0.7rem; color: rgba(246,241,234,0.4);">/mo</span></span>
+          </div>
+        </div>
+      </div>
+      <ul class="price-features">
+        <li>Monthly speed & performance tuning</li>
+        <li>Content updates & edits</li>
+        <li>SEO monitoring & improvements</li>
+        <li>Analytics reporting</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-price btn-price-primary" target="_blank">View Plans →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="testimonials-header fade-up">
+    <span class="section-label">Client Stories</span>
+    <h2 class="section-title">Trusted by <em>real</em><br>business owners</h2>
+  </div>
+  <div class="testimonials-wrapper">
+    <div class="testimonials-track" id="testimonialsTrack">
+      <!-- Original set -->
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Update Digital transformed our gym's online presence. Bookings tripled within 6 weeks of launch. The site looks incredible."</p><div class="testimonial-author"><div class="testimonial-avatar">M</div><div><div class="testimonial-name">Marcos V.</div><div class="testimonial-role">Owner, FitCore Gym</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"We received compliments from patients every day. The medical website feels professional and trustworthy — exactly what we needed."</p><div class="testimonial-author"><div class="testimonial-avatar">A</div><div><div class="testimonial-name">Dr. Andrea M.</div><div class="testimonial-role">Director, Vitalis Clinic</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Delivered in 2 days. I couldn't believe the quality. Our conversion rate went from 2% to over 11% within the first month."</p><div class="testimonial-author"><div class="testimonial-avatar">L</div><div><div class="testimonial-name">Laura S.</div><div class="testimonial-role">Founder, Bloom Beauty Studio</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The e-commerce store they built is stunning. Sales doubled in 2 months. Best investment we've made for our business."</p><div class="testimonial-author"><div class="testimonial-avatar">R</div><div><div class="testimonial-name">Rodrigo P.</div><div class="testimonial-role">CEO, Noura Nutrition</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The monthly plan is worth every penny. Our SEO improved, load times dropped, and we now rank on page 1 for local searches."</p><div class="testimonial-author"><div class="testimonial-avatar">S</div><div><div class="testimonial-name">Sofia R.</div><div class="testimonial-role">Owner, Studio Belleza</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Professional, fast, and the results speak for themselves. Update Digital is the only agency we'll ever work with."</p><div class="testimonial-author"><div class="testimonial-avatar">C</div><div><div class="testimonial-name">Carlos T.</div><div class="testimonial-role">Clinic Manager, MedCore</div></div></div></div>
+      <!-- Duplicates for seamless loop -->
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Update Digital transformed our gym's online presence. Bookings tripled within 6 weeks of launch. The site looks incredible."</p><div class="testimonial-author"><div class="testimonial-avatar">M</div><div><div class="testimonial-name">Marcos V.</div><div class="testimonial-role">Owner, FitCore Gym</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"We received compliments from patients every day. The medical website feels professional and trustworthy — exactly what we needed."</p><div class="testimonial-author"><div class="testimonial-avatar">A</div><div><div class="testimonial-name">Dr. Andrea M.</div><div class="testimonial-role">Director, Vitalis Clinic</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Delivered in 2 days. I couldn't believe the quality. Our conversion rate went from 2% to over 11% within the first month."</p><div class="testimonial-author"><div class="testimonial-avatar">L</div><div><div class="testimonial-name">Laura S.</div><div class="testimonial-role">Founder, Bloom Beauty Studio</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The e-commerce store they built is stunning. Sales doubled in 2 months. Best investment we've made for our business."</p><div class="testimonial-author"><div class="testimonial-avatar">R</div><div><div class="testimonial-name">Rodrigo P.</div><div class="testimonial-role">CEO, Noura Nutrition</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"The monthly plan is worth every penny. Our SEO improved, load times dropped, and we now rank on page 1 for local searches."</p><div class="testimonial-author"><div class="testimonial-avatar">S</div><div><div class="testimonial-name">Sofia R.</div><div class="testimonial-role">Owner, Studio Belleza</div></div></div></div>
+      <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Professional, fast, and the results speak for themselves. Update Digital is the only agency we'll ever work with."</p><div class="testimonial-author"><div class="testimonial-avatar">C</div><div><div class="testimonial-name">Carlos T.</div><div class="testimonial-role">Clinic Manager, MedCore</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="faq-header fade-up">
+    <span class="section-label">FAQs</span>
+    <h2 class="section-title">Common <em>questions</em><br>answered</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>How fast can you actually deliver a landing page?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Most landing pages are delivered within 2–3 business days from when we receive your content and project brief. Business websites and e-commerce stores typically take 7–14 days depending on scope.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Do I need to provide my own content and images?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">We can work with your content or help you shape it. We provide placeholder copy guidance, sourced stock imagery, and brand direction as part of every project. Premium content packages are also available.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>What's included in the monthly maintenance plans?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Monthly plans include speed optimization, content updates, SEO monitoring, plugin/security updates, analytics reporting, and priority support. Higher tiers include A/B testing, conversion tracking, and dedicated account management.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Will my website work on mobile and all devices?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Absolutely. Every website we build is 100% mobile-first. We test across all major devices and screen sizes — phones, tablets, laptops, and desktops — before delivery.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>How do we communicate and stay updated during the project?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">We communicate primarily via WhatsApp for fast, direct updates. You'll receive preview links at each stage so you can review progress in real time before final delivery.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer revisions after delivery?</span><span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. Every project includes at least one revision round. Monthly plan clients receive unlimited content revisions within their scope as part of their ongoing service.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="cta-content fade-up">
+    <h2 class="cta-headline">Ready to grow your<br><em>digital presence?</em></h2>
+    <p class="cta-sub">Contact us today. We'll discuss your project, send a proposal, and start building — often within 24 hours.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="btn-wa" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px;fill:white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+      <a href="mailto:updateigital27@gmail.com" class="btn-email">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Send Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Update<span>.</span>Digital</a>
+      <p class="footer-tagline">We build premium digital systems for businesses that demand results. Fast delivery. High conversion. Ongoing growth.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">𝗜𝗚</a>
+        <a href="#" title="LinkedIn">in</a>
+        <a href="https://wa.me/qr/YT2J2NDEFN6OF1" target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Landing Pages</a></li>
+        <li><a href="#services">Business Websites</a></li>
+        <li><a href="#services">E-Commerce</a></li>
+        <li><a href="#services">Gym Websites</a></li>
+        <li><a href="#services">Medical Websites</a></li>
+        <li><a href="#services">Monthly Plans</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="mailto:updateigital27@gmail.com">updateigital27@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Update Digital. All rights reserved.</span>
+    <span class="footer-rating"><span>★★★★★</span> 4.9/5 — Rated by 100+ clients</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="floating-wa">
+  <span class="floating-wa-label">Start your project →</span>
+  <a href="https://wa.me/qr/YT2J2NDEFN6OF1" class="floating-wa-btn" target="_blank" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scrollProgress').style.width = pct + '%';
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Hero auto-slider
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 4800);
+
+// Particles
+const particleContainer = document.getElementById('heroParticles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 2;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    background:${Math.random()>0.5?'rgba(212,175,55,0.4)':'rgba(109,31,50,0.5)'};
+    animation-duration:${Math.random()*15+10}s;
+    animation-delay:${Math.random()*-20}s;
+  `;
+  particleContainer.appendChild(p);
+}
+
+// Intersection observer for animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const delay = el.dataset.delay || 0;
+      setTimeout(() => el.classList.add('visible'), parseInt(delay));
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-up, .fade-left, .notion-block, .service-card, .portfolio-card, .price-card').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCount(el) {
+  const target = parseInt(el.dataset.count);
+  const dur = 1500;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / dur, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target);
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-count]').forEach(animateCount);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.stats-section, .about-right').forEach(el => counterObserver.observe(el));
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Service card stagger delay
+document.querySelectorAll('.service-card').forEach((c, i) => { c.style.transitionDelay = (i * 60) + 'ms'; });
+document.querySelectorAll('.portfolio-card').forEach((c, i) => { c.style.transitionDelay = (i * 100) + 'ms'; });
+document.querySelectorAll('.price-card').forEach((c, i) => { c.style.transitionDelay = (i * 80) + 'ms'; });
+</script>
+</body>
+</html>
